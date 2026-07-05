@@ -1,0 +1,95 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Dashboard Admin{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+
+  <!-- Welcome Card -->
+  <div class="welcome-card">
+    <div class="welcome-text">
+      <h2>Selamat Datang, <span class="highlight">{{ admin_username }}</span>! 👋</h2>
+      <p>Panel administrasi Sistem Pendukung Keputusan Pemilihan Resep Masakan</p>
+    </div>
+    <div class="welcome-icon">🍳</div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-card stat-primary">
+      <div class="stat-icon">🍽️</div>
+      <div class="stat-body">
+        <div class="stat-value" id="statTotalResep">{{ total_resep }}</div>
+        <div class="stat-label">Total Resep</div>
+      </div>
+    </div>
+    <div class="stat-card stat-success">
+      <div class="stat-icon">📂</div>
+      <div class="stat-body">
+        <div class="stat-value">CSV</div>
+        <div class="stat-label">Format Dataset</div>
+      </div>
+    </div>
+
+    <div class="stat-card stat-warning">
+      <div class="stat-icon">⚙️</div>
+      <div class="stat-body">
+        <div class="stat-value">α=β=0.5</div>
+        <div class="stat-label">Bobot Hybrid Score</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Cards -->
+  <div class="menu-grid">
+
+    <a href="{{ url_for('admin.upload') }}" class="menu-card menu-upload">
+      <div class="menu-card-icon">📂</div>
+      <h3>Upload Dataset</h3>
+      <p>Unggah file CSV berisi data resep. Sistem akan otomatis melakukan preprocessing bahan.</p>
+      <span class="menu-arrow">→</span>
+    </a>
+
+    <a href="{{ url_for('admin.recipes') }}" class="menu-card menu-recipes">
+      <div class="menu-card-icon">🍽️</div>
+      <h3>Kelola Resep</h3>
+      <p>Tambah, edit, atau hapus resep secara manual. Tersedia {{ total_resep }} resep saat ini.</p>
+      <span class="menu-arrow">→</span>
+    </a>
+
+
+
+    <a href="{{ url_for('user.dashboard') }}" class="menu-card menu-view" target="_blank">
+      <div class="menu-card-icon">🌐</div>
+      <h3>Lihat Situs User</h3>
+      <p>Buka halaman utama untuk melihat tampilan dari sudut pandang pengguna.</p>
+      <span class="menu-arrow">↗</span>
+    </a>
+
+  </div>
+
+  <!-- Algorithm Info -->
+  <div class="algo-card">
+    <h3>🔬 Algoritma yang Digunakan</h3>
+    <div class="algo-grid">
+      <div class="algo-item">
+        <div class="algo-formula">J(A,B) = |A∩B| / |A∪B|</div>
+        <div class="algo-name">Jaccard Similarity</div>
+        <div class="algo-desc">Mengukur kemiripan antara bahan user dan bahan resep</div>
+      </div>
+      <div class="algo-item">
+        <div class="algo-formula">IM(A,B) = |A∩B| / |B|</div>
+        <div class="algo-name">Ingredient Matching</div>
+        <div class="algo-desc">Mengukur kelengkapan bahan resep yang dimiliki user</div>
+      </div>
+      <div class="algo-item">
+        <div class="algo-formula">HS = α×J + β×IM</div>
+        <div class="algo-name">Hybrid Score</div>
+        <div class="algo-desc">Gabungan kedua metrik (α=0.5, β=0.5)</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

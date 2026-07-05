@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Resep{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🍳 Sistem Rekomendasi Resep</div>
+    <h1 class="hero-title">Masak Apa Hari Ini?</h1>
+    <p class="hero-subtitle">
+      Temukan resep terbaik sesuai bahan yang Anda miliki dengan teknologi
+      <strong>Jaccard Similarity</strong> &amp; <strong>Ingredient Matching</strong>
+    </p>
+    <a href="{{ url_for('user.search') }}" class="hero-cta">
+      🔍 Cari Resep Berdasarkan Bahan
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-chip">📖 {{ total }} Resep Tersedia</div>
+  </div>
+</section>
+
+<!-- Filter Section -->
+<section class="filter-section">
+  <div class="container">
+    <div class="filter-card">
+      <h2 class="filter-title">🔎 Filter Resep</h2>
+      <form id="filterForm" method="GET" action="{{ url_for('user.dashboard') }}">
+        <div class="filter-grid">
+
+          <div class="filter-group">
+            <label class="filter-label" for="filterNama">Nama Resep</label>
+            <input type="text" id="filterNama" name="nama" class="filter-input" placeholder="Cari nama resep..."
+              value="{{ filter_aktif.nama }}">
+          </div>
+
+          <div class="filter-actions">
+            <button type="submit" class="btn-filter">🔍 Filter</button>
+            <a href="{{ url_for('user.dashboard') }}" class="btn-reset">✕ Reset</a>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Divider CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div>
+        <h3>Punya bahan di dapur?</h3>
+        <p>Sistem akan mencocokkan bahan Anda dengan database resep secara otomatis</p>
+      </div>
+      <a href="{{ url_for('user.search') }}" class="btn-cta-main">
+        🥘 Mulai Pencarian Cerdas
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Recipe Cards Grid -->
+<section class="recipes-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">
+        {% if filter_aktif.nama %}
+        Hasil Filter
+        {% else %}
+        Semua Resep
+        {% endif %}
+      </h2>
+      <span class="section-count">{{ total }} resep</span>
+    </div>
+
+    {% if resep_list %}
+    <div class="recipe-grid" id="recipeGrid">
+      {% for resep in resep_list %}
+      <article class="recipe-card" data-id="{{ resep.id_resep }}">
+        <div class="card-emoji">🍲</div>
+        <div class="card-content">
+          <h3 class="card-title">{{ resep.nama_resep }}</h3>
+          <div class="card-info">
+            <span class="info-item">👤 {{ resep.porsi_dasar or 4 }} porsi</span>
+          </div>
+        </div>
+        <a href="{{ url_for('user.detail', id_resep=resep.id_resep, source='dashboard') }}" class="card-btn">
+          Lihat Detail →
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">🍽️</div>
+      <h3>Belum ada resep ditemukan</h3>
+      <p>Coba ubah filter pencarian atau <a href="{{ url_for('user.dashboard') }}">reset filter</a>.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

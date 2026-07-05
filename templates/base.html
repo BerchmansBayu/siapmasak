@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}SiapMasak{% endblock %} — Rekomendasi Resep Cerdas</title>
+  <meta name="description" content="{% block meta_description %}Temukan resep masakan terbaik berdasarkan bahan yang Anda miliki menggunakan teknologi Jaccard Similarity & Ingredient Matching.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="{{ url_for('user.dashboard') }}" class="nav-brand">
+        <span class="brand-icon">🍳</span>
+        <span class="brand-text">SiapMasak</span>
+      </a>
+      <!-- Desktop links -->
+      <div class="nav-links">
+        <a href="{{ url_for('user.dashboard') }}" class="nav-link {% if request.endpoint == 'user.dashboard' %}active{% endif %}">
+          Resep
+        </a>
+        <a href="{{ url_for('user.search') }}" class="nav-btn-search">
+          🔍 Cari Berdasarkan Bahan
+        </a>
+      </div>
+      <!-- Hamburger (mobile) -->
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile nav dropdown -->
+  <div class="nav-mobile-menu" id="navMobileMenu">
+    <a href="{{ url_for('user.dashboard') }}" class="nav-mobile-item {% if request.endpoint == 'user.dashboard' %}active{% endif %}">
+      🍽️ Semua Resep
+    </a>
+    <a href="{{ url_for('user.search') }}" class="nav-mobile-item cta">
+      🔍 Cari Berdasarkan Bahan
+    </a>
+  </div>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">
+            <span>{{ message }}</span>
+            <button onclick="this.parentElement.remove()" class="flash-close">×</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Main Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>🍳 <strong>SiapMasak</strong> — Sistem Pendukung Keputusan Pemilihan Resep</p>
+      <p class="footer-sub">Menggunakan Jaccard Similarity & Ingredient Matching</p>
+      <a href="{{ url_for('admin.login') }}" class="footer-admin-link">Admin Panel</a>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+  {% block extra_js %}{% endblock %}
+  <script>
+    function toggleMobileNav() {
+      const menu = document.getElementById('navMobileMenu');
+      const btn  = document.getElementById('navHamburger');
+      const open = menu.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    }
+    // Close on outside click
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('navMobileMenu');
+      const btn  = document.getElementById('navHamburger');
+      if (menu.classList.contains('open') &&
+          !menu.contains(e.target) &&
+          !btn.contains(e.target)) {
+        menu.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', false);
+      }
+    });
+  </script>
+</body>
+</html>

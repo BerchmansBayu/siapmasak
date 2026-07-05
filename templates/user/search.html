@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Cari Resep Berdasarkan Bahan{% endblock %}
+{% block meta_description %}Masukkan bahan yang Anda miliki dan temukan resep masakan terbaik yang bisa dibuat hari
+ini.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+{% endblock %}
+
+{% block content %}
+<script>
+  window.SESSION_BAHAN = {{ session.get('bahan_user', [])|tojson }};
+  window.SESSION_STOK = {{ session.get('stok_user', {})|tojson }};
+</script>
+
+<div class="search-page">
+
+  <!-- Page Header -->
+  <div class="search-header">
+    <a href="{{ url_for('user.dashboard') }}" class="back-link">← Kembali ke Dashboard</a>
+    <h1 class="search-title">🔍 Pencarian Berdasarkan Ketersediaan Bahan</h1>
+    <p class="search-subtitle">
+      Pilih bahan yang Anda miliki dari daftar di bawah, lalu klik <strong>Cari Resep</strong>.
+      Sistem akan menemukan resep terbaik menggunakan algoritma kemiripan bahan.
+    </p>
+  </div>
+
+  <div class="search-container">
+
+    <!-- LEFT: Input Panel -->
+    <div class="search-panel">
+
+      <!-- Search & autocomplete input -->
+      <div class="input-section">
+        <label class="input-label">🧂 Pilih atau Ketik Bahan</label>
+        <div class="bahan-input-wrap">
+          <input type="text" id="bahanSearchInput" placeholder="Ketik nama bahan, lalu Enter atau pilih dari daftar..."
+            class="bahan-input" autocomplete="off">
+          <div id="autocompleteDropdown" class="autocomplete-dropdown hidden"></div>
+        </div>
+        <div id="errorNamaBahan" class="error-msg-inline hidden" style="color: #dc2626; font-size: 0.85rem; margin-top: 0.25rem; font-weight: 500;"></div>
+
+        <!-- Inline Form for Qty & Unit (New) -->
+        <div id="qtyFormWrap" class="qty-form-wrap hidden">
+          <div class="qty-form-title">
+            Bahan: <strong id="qtyBahanName"></strong>
+          </div>
+          <div class="qty-form-row">
+            <div class="qty-field">
+              <label class="qty-field-label">Jumlah</label>
+              <div class="qty-adjuster">
+                <button type="button" class="qty-adj-btn btn-minus" id="btnMinus">−</button>
+                <input type="text" id="bahanQtyInput" placeholder="Jumlah" class="qty-input">
+                <button type="button" class="qty-adj-btn btn-plus" id="btnPlus">+</button>
+              </div>
+              <div id="errorJumlahBahan" class="error-msg-inline hidden" style="color: #dc2626; font-size: 0.85rem; margin-top: 0.25rem; font-weight: 500;"></div>
+              <div class="fraction-buttons">
+                <button type="button" class="fraction-btn" id="btnFracQuarter">¼</button>
+                <button type="button" class="fraction-btn" id="btnFracHalf">½</button>
+                <button type="button" class="fraction-btn" id="btnFracThreeQuarters">¾</button>
+              </div>
+            </div>
+            <div class="satuan-field">
+              <label class="qty-field-label">Satuan</label>
+              <select id="bahanSatuanSelect" class="satuan-select" disabled>
+                <!-- populated dynamically -->
+              </select>
+            </div>
+          </div>
+          <div class="qty-form-actions">
+            <button type="button" class="btn-add-bahan" id="btnAddBahan">+ Tambah</button>
+            <button type="button" class="btn-cancel-bahan" id="btnCancelBahan">Batal</button>
+          </div>
+        </div>
+
+        <p class="input-hint">Atau klik langsung dari daftar bahan di bawah</p>
+      </div>
+
+      <!-- Selected ingredients chips -->
+      <div class="selected-section">
+        <div class="selected-header">
+          <span class="selected-label">✅ Bahan yang Dipilih</span>
+          <span id="selectedCount" class="selected-count">0 bahan</span>
+          <button id="clearAllBtn" class="btn-clear-all" onclick="clearAll()" style="display:none;">
+            Hapus Semua
+          </button>
+        </div>
+        <div id="chipContainer" class="chip-container">
+          <span class="chip-placeholder">Belum ada bahan dipilih. Pilih bahan di bawah atau ketik di kolom
+            pencarian.</span>
+        </div>
+      </div>
+
+      <!-- Search button -->
+      <button id="searchBtn" class="btn-search-main" onclick="runSearch()" disabled>
+        🥘 Cari Resep Sekarang
+      </button>
+
+    </div>
+
+    <!-- RIGHT: Bahan List Panel with Kategori -->
+    <div class="bahan-list-panel">
+
+      <!-- Header + filter input -->
+      <div class="bahan-list-header">
+        <h3>📋 Daftar Bahan</h3>
+        <input type="text" id="bahanFilterInput" class="bahan-filter-input" placeholder="🔍 Filter bahan..."
+          oninput="filterBahanList(this.value)">
+      </div>
+
+      <!-- Kategori Tabs -->
+      <div class="kategori-tabs-wrap">
+        <div id="kategoriTabs" class="kategori-tabs">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+
+      <!-- Bahan Grid (kategori accordion) -->
+      <div id="bahanGrid" class="bahan-grid">
+        <!-- Generated by JS -->
+      </div>
+
+    </div>
+
+  </div><!-- end search-container -->
+
+  <!-- Loading overlay -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p>Sedang memproses rekomendasi...</p>
+      <small>Menghitung Jaccard Similarity &amp; Ingredient Matching</small>
+    </div>
+  </div>
+
+  <!-- Result section (hidden initially) -->
+  <div id="resultSection" class="result-section hidden">
+    <div class="result-header-bar">
+      <h2>📊 Hasil Rekomendasi</h2>
+      <div id="resultMeta" class="result-meta"></div>
+    </div>
+    <div id="resultGrid" class="result-grid"></div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+{% endblock %}

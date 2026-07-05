@@ -1,0 +1,121 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Upload Dataset Excel{% endblock %}
+{% block page_title %}Upload Dataset Excel (.xlsx){% endblock %}
+
+{% block content %}
+<div class="upload-page">
+
+  <!-- Step Flow Header -->
+  <div class="step-flow">
+    <div class="step-item active" id="step1Indicator">
+      <div class="step-num">1</div>
+      <div class="step-text">Upload File</div>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" id="step2Indicator">
+      <div class="step-num">2</div>
+      <div class="step-text">Preview Data</div>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" id="step3Indicator">
+      <div class="step-num">3</div>
+      <div class="step-text">Preprocessing</div>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" id="step4Indicator">
+      <div class="step-num">4</div>
+      <div class="step-text">Selesai</div>
+    </div>
+  </div>
+
+  <!-- Step 1: Upload File -->
+  <div class="upload-card" id="uploadCard">
+    <h2 class="card-sec-title">📂 Upload File Excel (.xlsx) Dataset Resep</h2>
+
+    <div class="csv-format-info">
+      <h4>📋 Format Kolom Excel yang Diperlukan:</h4>
+      <div class="col-tags">
+        <span class="col-tag required">Nama Resep *</span>
+        <span class="col-tag required">Bahan Mentah *</span>
+        <span class="col-tag">Porsi</span>
+        <span class="col-tag">Cara Masak</span>
+      </div>
+      <p class="col-note">* Kolom wajib. Kolom lain bersifat opsional.</p>
+    </div>
+
+    <!-- Dropzone -->
+    <div class="dropzone" id="dropzone"
+         ondragover="handleDragOver(event)"
+         ondragleave="handleDragLeave(event)"
+         ondrop="handleDrop(event)">
+      <div class="dropzone-icon">📊</div>
+      <p class="dropzone-text">Drag & drop file Excel (.xlsx) di sini</p>
+      <p class="dropzone-sub">atau</p>
+      <label for="xlsxFileInput" class="btn-browse">📂 Pilih File</label>
+      <input type="file" id="xlsxFileInput" accept=".xlsx" style="display:none"
+             onchange="handleFileSelect(this)">
+      <p id="fileNameDisplay" class="file-name-display"></p>
+    </div>
+
+    <button id="previewBtn" class="btn-admin-primary" style="display:none" onclick="uploadPreview()">
+      👁️ Preview Data →
+    </button>
+  </div>
+
+  <!-- Step 2: Preview Data -->
+  <div class="upload-card hidden" id="previewCard">
+    <h2 class="card-sec-title">👁️ Preview Data Excel (5 Baris Pertama)</h2>
+    <div id="previewMeta" class="preview-meta"></div>
+    <div class="table-wrap">
+      <table class="preview-table" id="previewTable">
+        <thead id="previewThead"></thead>
+        <tbody id="previewTbody"></tbody>
+      </table>
+    </div>
+    <div class="preview-actions">
+      <button class="btn-admin-secondary" onclick="resetUpload()">← Ganti File</button>
+      <button class="btn-admin-primary" onclick="startImport()">
+        ✅ Konfirmasi & Import →
+      </button>
+    </div>
+  </div>
+
+  <!-- Step 3: Preprocessing Log T1-T6 -->
+  <div class="upload-card hidden" id="preprocessingCard">
+    <h2 class="card-sec-title">⚙️ Proses Preprocessing</h2>
+    <p class="preprocess-note">
+      Sistem memproses kolom <code>Bahan Mentah</code> melalui 6 tahap preprocessing yang ditampilkan:
+      T1 Hapus Label Kelompok Bumbu → T2 Segmentasi Per Baris → T3 Case Folding → T4 Ekstraksi Triplet [Jumlah, Satuan, Nama] → T5 Normalisasi Angka → T6 Parsing Porsi Dasar.
+      <br><br>
+      Menampilkan <strong>5 data sample</strong> dari dataset untuk setiap tahap.
+    </p>
+    <div id="preprocessingSpinner" class="preprocess-spinner">
+      <div class="spinner"></div>
+      <p>Sedang memproses dataset...</p>
+    </div>
+    <div id="preprocessingSteps" class="preprocess-steps-container hidden"></div>
+    <div id="preprocessingActions" class="preview-actions hidden">
+      <button class="btn-admin-primary" onclick="goToSuccess()">
+        ✅ Lihat Hasil Import →
+      </button>
+    </div>
+  </div>
+
+  <!-- Step 4: Success -->
+  <div class="upload-card hidden" id="successCard">
+    <div class="success-icon">✅</div>
+    <h2 class="card-sec-title">Import Berhasil!</h2>
+    <p id="successMsg" class="success-msg"></p>
+    <div class="success-actions">
+      <a href="{{ url_for('admin.recipes') }}" class="btn-admin-primary">🍽️ Lihat Data Resep</a>
+      <button class="btn-admin-secondary" onclick="resetAll()">📂 Upload File Lain</button>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

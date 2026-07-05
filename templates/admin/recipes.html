@@ -1,0 +1,116 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Kelola Resep{% endblock %}
+{% block page_title %}Kelola Resep{% endblock %}
+
+{% block content %}
+<div class="recipes-page">
+
+  <!-- Header Bar -->
+  <div class="page-header-bar">
+    <div>
+      <h2>🍽️ Manajemen Data Resep</h2>
+      <p class="page-subtitle">Total: <strong id="totalResepCount">{{ total_resep }}</strong> resep tersimpan</p>
+    </div>
+    <button class="btn-admin-primary" onclick="openModal('add')" id="btnTambahResep">
+      ➕ Tambah Resep Baru
+    </button>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="table-toolbar">
+    <input type="text" id="tableSearch" class="table-search"
+      placeholder="🔍 Cari nama resep..." oninput="filterTable(this.value)">
+    <button class="btn-refresh" onclick="loadResep()" title="Refresh">🔄</button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table class="admin-table" id="resepTable">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama Resep</th>
+          <th>Porsi Dasar</th>
+          <th>Jml Bahan</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="resepTableBody">
+        <tr>
+          <td colspan="5" class="table-loading">
+            <div class="spinner inline-spinner"></div> Memuat data...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ── MODAL: Tambah / Edit Resep ─────────────────────────────────────────── -->
+<div class="modal-backdrop hidden" id="resepModal">
+  <div class="modal-box modal-large">
+    <div class="modal-header">
+      <h3 id="modalTitle">Tambah Resep Baru</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="resepForm">
+        <input type="hidden" id="formId">
+
+        <div class="form-group">
+          <label class="form-label">Nama Resep *</label>
+          <input type="text" id="formNama" class="form-input" placeholder="Contoh: Ayam Goreng Kunyit" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bahan Mentah *</label>
+          <textarea id="formBahan" class="form-textarea" rows="4"
+            placeholder="Pisahkan bahan dengan newline (Enter). Contoh:&#10;500 gr daging ayam&#10;3 siung bawang putih&#10;1½ sdt garam&#10;Minyak goreng secukupnya"
+            required></textarea>
+          <small class="form-hint">Format: tiap baris satu bahan (jumlah + satuan + nama). Sistem akan otomatis melakukan preprocessing.</small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Cara Masak</label>
+          <textarea id="formCaraMasak" class="form-textarea" rows="5"
+            placeholder="Tuliskan langkah-langkah memasak. Pisahkan setiap langkah dengan baris baru."></textarea>
+        </div>
+
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-admin-secondary" onclick="closeModal()">Batal</button>
+      <button class="btn-admin-primary" onclick="submitResep()" id="btnSubmit">
+        💾 Simpan
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL: Konfirmasi Hapus ────────────────────────────────────────────── -->
+<div class="modal-backdrop hidden" id="deleteModal">
+  <div class="modal-box modal-small">
+    <div class="modal-header">
+      <h3>🗑️ Hapus Resep</h3>
+      <button class="modal-close" onclick="closeDeleteModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p>Apakah Anda yakin ingin menghapus resep <strong id="deleteResepName"></strong>?</p>
+      <p class="delete-warning">⚠️ Tindakan ini tidak dapat dibatalkan.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-admin-secondary" onclick="closeDeleteModal()">Batal</button>
+      <button class="btn-danger" onclick="confirmDelete()" id="btnConfirmDelete">
+        🗑️ Ya, Hapus
+      </button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/crud.js') }}"></script>
+{% endblock %}

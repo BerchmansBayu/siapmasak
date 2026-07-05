@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Admin{% endblock %} — SiapMasak Dashboard</title>
+  <meta name="description" content="Panel admin SiapMasak untuk pengelolaan data resep.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body class="admin-body">
+
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+      <span class="brand-icon">🍳</span>
+      <span class="brand-text">SiapMasak</span>
+      <span class="sidebar-badge">Admin</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('admin.dashboard') }}"
+        class="sidebar-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">
+        <span class="sidebar-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="{{ url_for('admin.upload') }}"
+        class="sidebar-link {% if request.endpoint == 'admin.upload' %}active{% endif %}">
+        <span class="sidebar-icon">📂</span>
+        <span>Upload Dataset</span>
+      </a>
+      <a href="{{ url_for('admin.recipes') }}"
+        class="sidebar-link {% if request.endpoint == 'admin.recipes' %}active{% endif %}">
+        <span class="sidebar-icon">🍽️</span>
+        <span>Kelola Resep</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-info">
+        <span class="admin-avatar">👤</span>
+        <span class="admin-name">{{ session.get('admin_username', 'Admin') }}</span>
+      </div>
+      <a href="{{ url_for('admin.logout') }}" class="logout-btn" id="logoutBtn">
+        <span>🚪</span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main content area -->
+  <div class="admin-main">
+
+    <!-- Top bar -->
+    <header class="admin-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title">
+        {% block page_title %}Dashboard{% endblock %}
+      </div>
+      <div class="topbar-right">
+        <a href="{{ url_for('user.dashboard') }}" class="topbar-link" target="_blank">
+          🌐 Lihat Situs
+        </a>
+      </div>
+    </header>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="admin-flash-wrap">
+      {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">
+        <span>{{ message }}</span>
+        <button onclick="this.parentElement.remove()" class="flash-close">×</button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Page content -->
+    <div class="admin-content">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+  <!-- Sidebar backdrop (mobile only) -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar  = document.getElementById('adminSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const isMobile = window.innerWidth <= 768;
+
+      if (isMobile) {
+        const isOpen = sidebar.classList.toggle('mobile-open');
+        backdrop.classList.toggle('show', isOpen);
+      } else {
+        sidebar.classList.toggle('collapsed');
+      }
+    }
+
+    function closeSidebar() {
+      const sidebar  = document.getElementById('adminSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      sidebar.classList.remove('mobile-open');
+      backdrop.classList.remove('show');
+    }
+
+    // Close sidebar on resize to desktop
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768) {
+        closeSidebar();
+      }
+    });
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Admin — SiapMasak</title>
+  <meta name="description" content="Halaman login admin SiapMasak untuk pengelolaan sistem rekomendasi resep.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="login-body">
+
+  <div class="login-page">
+
+    <!-- Decorative background -->
+    <div class="login-bg">
+      <div class="login-blob blob-1"></div>
+      <div class="login-blob blob-2"></div>
+      <div class="login-blob blob-3"></div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+
+      <div class="login-brand">
+        <span class="login-icon">🍳</span>
+        <h1 class="login-brand-name">SiapMasak</h1>
+        <p class="login-brand-sub">Panel Administrasi</p>
+      </div>
+
+      {% if error %}
+        <div class="login-error">
+          <span>⚠️</span>
+          <p>{{ error }}</p>
+        </div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('admin.login') }}" class="login-form" id="loginForm">
+        <div class="form-group">
+          <label for="username" class="form-label">👤 Username</label>
+          <input type="text" id="username" name="username"
+            class="form-input" placeholder="Masukkan username"
+            required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">🔒 Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password"
+              class="form-input" placeholder="Masukkan password"
+              required autocomplete="current-password">
+            <button type="button" class="password-toggle" onclick="togglePassword()" id="passToggleBtn">
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="login-submit" id="loginSubmit">
+          🚀 Masuk ke Panel Admin
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <a href="{{ url_for('user.dashboard') }}" class="login-back">
+          ← Kembali ke Halaman Utama
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const pwd = document.getElementById('password');
+      const btn = document.getElementById('passToggleBtn');
+      if (pwd.type === 'password') {
+        pwd.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        pwd.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function() {
+      const btn = document.getElementById('loginSubmit');
+      btn.textContent = '⏳ Memverifikasi...';
+      btn.disabled = true;
+    });
+  </script>
+</body>
+</html>

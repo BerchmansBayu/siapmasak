@@ -1,0 +1,366 @@
+=== 🐟 Ikan & Seafood (36 items) ===
+  - cumi asin
+  - cumi-cumi
+  - daging bandeng
+  - ebi
+  - fillet ikan tuna
+  - fillet kakap
+  - ikan asin bulu ayam
+  - ikan asin jambal roti
+  - ikan bandeng
+  - ikan bawal
+  - ikan gabus
+  - ikan kembung
+  - ikan lele
+  - ikan mas
+  - ikan mujair
+  - ikan nila
+  - ikan patin
+  - ikan peda
+  - ikan sarden
+  - ikan tenggiri
+  - ikan tongkol
+  - ikan tongkol asap
+  - juhi
+  - kepiting ukuran sedang
+  - kerang darah
+  - kerang hijau
+  - lele
+  - petis ikan
+  - teri jengki
+  - teri medan
+  - teri nasi
+  - teri tawar
+  - udang
+  - udang jerbung
+  - udang peci
+  - udang rebon
+
+=== 🍖 Daging & Unggas (31 items) ===
+  - ayam
+  - bakso ikan
+  - bakso sapi
+  - bebek
+  - buntut sapi
+  - ceker ayam
+  - dada ayam
+  - daging ayam giling
+  - daging ikan tongkol
+  - daging kambing
+  - daging sapi
+  - daging sapi giling
+  - daging sapi has dalam
+  - daging sapi sandung lamur
+  - daging sengkel
+  - daging tetelan
+  - fillet dada ayam
+  - hati ampela ayam
+  - hati ayam
+  - hati sapi
+  - iga sapi
+  - jeroan sapi
+  - kikil sapi
+  - kuning telur bebek asin mentah
+  - lidah sapi
+  - paru-paru sapi
+  - sayap ayam
+  - sosis ayam
+  - sosis sapi
+  - telur bebek
+  - usus ayam
+
+=== 🥚 Telur, Tahu & Tempe (24 items) ===
+  - egg tofu
+  - kembang tahu
+  - kuning telur
+  - kuning telur asin
+  - mi telur
+  - oncom
+  - putih telur
+  - putih telur untuk merekat pangsit
+  - tahu
+  - tahu bandung
+  - tahu cina
+  - tahu kulit
+  - tahu kulit persegi
+  - tahu kuning
+  - tahu pong
+  - tahu putih
+  - tahu sumedang
+  - tahu sutera
+  - tahu takwa
+  - telur
+  - telur asin
+  - telur puyuh
+  - tempe
+  - tempe bungkus daun
+
+=== 🌿 Sayuran Hijau & Daun (42 items) ===
+  - baby bokcoy
+  - bayam
+  - brokoli
+  - bunga pepaya
+  - bunga turi putih
+  - caisim
+  - daun bawang
+  - daun jeruk
+  - daun katuk
+  - daun kemangi
+  - daun kenikir
+  - daun kol
+  - daun kunyit
+  - daun labu
+  - daun melinjo
+  - daun pandan yang lebar
+  - daun pepaya
+  - daun pisang
+  - daun pisang dan lidi
+  - daun pisang untuk pembungkus
+  - daun salam
+  - daun sawi putih
+  - daun seledri
+  - daun singkong
+  - daun ubi jalar
+  - daun untuk pembungkus
+  - garam untuk meremas bunga pepaya
+  - genjer
+  - kailan
+  - kangkung
+  - kemangi
+  - kembang kol
+  - kol
+  - leunca
+  - pakis muda
+  - peterseli
+  - pok coy
+  - sawi asin
+  - sawi putih
+  - sedap malam
+  - seledri
+  - zucchini
+
+=== 🥕 Sayuran & Umbi (44 items) ===
+  - baby buncis
+  - bawang bombai
+  - bengkuang
+  - buah melinjo
+  - buang mentimun
+  - buncis
+  - cuciwis
+  - daun kacang panjang
+  - jagung manis
+  - jagung putren
+  - jantung pisang batu
+  - jengkol
+  - kapri
+  - kecambah pendek
+  - kecipir muda
+  - kentang
+  - labu air
+  - labu kuning
+  - labu siam
+  - lobak
+  - melinjo
+  - mentimun
+  - nanas
+  - nangka muda
+  - oyong
+  - paprika
+  - paprika bubuk
+  - paprika hijau
+  - paprika merah
+  - pare
+  - pepaya muda
+  - petai
+  - petai cina
+  - pisang batu muda
+  - rebung
+  - singkong
+  - taoge
+  - terung bulat
+  - terung ungu
+  - tomat
+  - tomat ceri
+  - tomat hijau
+  - ubi jalar
+  - wortel
+
+=== 🍄 Jamur (7 items) ===
+  - jamur enoki
+  - jamur hioko
+  - jamur kancing
+  - jamur kuping
+  - jamur merang
+  - jamur shitake
+  - jamur tiram
+
+=== 🌶️ Bumbu Dasar & Rempah (62 items) ===
+  - adas
+  - bawang
+  - bawang merah
+  - bawang putih
+  - biji pala
+  - buah cabai merah
+  - bubuk bawang putih
+  - bubuk cabai
+  - bubuk jintan
+  - bubuk ketumbar
+  - bubuk kunyit
+  - bubuk lada
+  - bubuk merica
+  - bubuk pala
+  - bumbu ngo hiong
+  - bunga kecombrang
+  - cabai
+  - cabai bubuk
+  - cabai giling
+  - cabai hijau
+  - cabai hijau besar
+  - cabai hijau keriting
+  - cabai merah
+  - cabai merah besar
+  - cabai merah keriting
+  - cabai rawit
+  - cabai rawit hijau
+  - cabai rawit merah
+  - cengkih
+  - daun ketumbar
+  - garam
+  - garam dan gula
+  - garam untuk meremas pare
+  - gula merah
+  - gula pasir
+  - ibu jari lengkuas
+  - jahe
+  - jintan
+  - kapulaga
+  - kayu manis
+  - kecur
+  - kelopak kecombrang
+  - keluak
+  - keluwak
+  - kemiri
+  - kencur
+  - ketumbar
+  - kuntir
+  - kunyit
+  - lada
+  - lada dan garam
+  - lada hitam
+  - lengkuas
+  - lengkuas muda
+  - merica
+  - merica butir
+  - pala
+  - pasir
+  - sambal cabai rawit
+  - serai
+  - temu kunci
+  - wijen putih
+
+=== 🫙 Saus, Kecap & Bumbu Olahan (30 items) ===
+  - air asam jawa
+  - air jeruk nipis
+  - ang ciu
+  - angciu
+  - asam jawa
+  - asam kandis
+  - belimbing sayur
+  - belimbing wuluh
+  - bubuk kari
+  - bumbu gulai instan
+  - cuka
+  - jeruk limo
+  - jeruk nipis
+  - kecap asin
+  - kecap ikan
+  - kecap inggris
+  - kecap manis
+  - madu
+  - pelengkap: kecap manis
+  - petis udang
+  - sambal
+  - saus sambal
+  - saus steak
+  - saus teriyaki
+  - saus tiram
+  - saus tomat
+  - taoco
+  - taoco asin
+  - taoco manis
+  - terasi
+
+=== 🥛 Minyak, Lemak & Cair (29 items) ===
+  - air
+  - air es
+  - air es untuk pencelup
+  - air jeruk lemon
+  - air kaldu ayam
+  - air kelapa
+  - air panas
+  - bubuk kaldu ayam
+  - es batu
+  - kaldu ayam
+  - kaldu blok rasa ayam
+  - kaldu blok rasa sapi
+  - kaldu sapi
+  - keju
+  - keju cheddar
+  - kelapa
+  - kelapa agak muda
+  - margarin
+  - mentega
+  - minyak goreng
+  - minyak ntuk menggoreng dan menumis
+  - minyak untuk mengoreng dan menumis
+  - minyak wijen
+  - mnyak
+  - penyedap
+  - santan
+  - susu bubuk
+  - susu cair
+  - untuk menumis
+
+=== 🌾 Karbohidrat & Tepung (17 items) ===
+  - baking powder
+  - beras
+  - bihun
+  - havermut
+  - maizena
+  - makaroni
+  - mi basah
+  - misoa
+  - nasi putih
+  - roti tawar
+  - soun
+  - tepung beras
+  - tepung bumbu siap pakai
+  - tepung kanji
+  - tepung maizena
+  - tepung roti kasar
+  - tepung terigu
+
+=== 🥜 Kacang-kacangan (7 items) ===
+  - kacang mede
+  - kacang merah
+  - kacang panjang
+  - kacang polong
+  - kacang tanah
+  - kacang tolo
+  - pelengkap: kacang tanah
+
+=== 🍱 Kulit, Produk Olahan & Lain (7 items) ===
+  - air kapur sirih
+  - krecek kuli
+  - kulit lumpia
+  - kulit martabak
+  - kulit melinjo
+  - kulit pangsit
+  - otak-otak
+
+=== 🧄 Lainnya (4 items) ===
+  - alumunium foil
+  - gua merah
+  - sumpit bambu
+  - tusuk satai
+
